@@ -19,24 +19,34 @@ Puoi anche impostare quando il programma puo' segnalare la scadenza del certific
 Dopo aver inserito le informazioni dalla barra laterale, vai su **Nuova scansione** e Premi **Avvia scansione**:<br>
 <img width="1393" height="842" alt="image" src="https://github.com/user-attachments/assets/ba68e8d4-852e-4a3f-ba7a-5f0760ef8859" />
 
-Potremmo controllare tutte le informazioni riguardo il dominio selezionato, e notare anche se manca il certificato TLS.
+Puoi controllare tutte le informazioni riguardo il dominio selezionato, e notare anche se manca il certificato TLS.
 In basso, si puo' anche scaricare il file JSON del record DNS.
 
-Passiamo a **Risultati e Storico**:<br>
+Da qui puoi passare a diverse opzioni:
+- **Risultato e Storico**
+- **Baseline**
+- **Drift Detection**
+
+## Risultato e Storico
+Qui puoi vedere il numero di scansioni fatte su questo dominio, e se vi sono state delle variazioni. 
 <img width="1413" height="422" alt="image" src="https://github.com/user-attachments/assets/49c6f2d7-cddc-46bf-a3a1-2f4084fb7402" />
 
-Qui possiamo vedere il numero di scansioni fatte su questo dominio, e se vi sono state delle variazioni.
+## Baseline
+Qui puoi vedere la Baseline attualmente attiva: <br>
+<img width="1367" height="497" alt="image" src="https://github.com/user-attachments/assets/68ec4eef-f475-439a-9187-fb611f9fc9ef" /><br>
+Con il menu a tendina scegliere una delle vecchie scansioni e selezionarle come Baseline attuale:<br>
+<img width="1341" height="392" alt="image" src="https://github.com/user-attachments/assets/6e67cd9a-5e96-4a81-82cb-01656c81ceb9" /><br>
 
+Puoi attivare una vecchia baseline ed eseguire una nuova scansione per effettivamente notare delle variazioni. 
 
-Esamina i risultati. Un controllo `assente` non sempre indica una vulnerabilità: valuta il contesto e la necessità del servizio.
-Quando hai verificato che la configurazione rappresenti lo stato desiderato, vai in **Baseline** e approva la scansione.
-Esegui una nuova scansione in un momento successivo. Il programma confronterà le osservazioni confrontabili con la baseline attiva.
-In **Drift Detection** consulta le modifiche, filtra gli eventi e aggiorna il loro stato dopo la revisione.
-In **Risultati e storico** visualizza le scansioni precedenti ed esporta i risultati.
+## Drift Detection
+Qui puoi notare la modifica effettuata:<br>
+<img width="1367" height="548" alt="image" src="https://github.com/user-attachments/assets/70ae01ce-15a4-444b-90c9-86c571d0ff39" /><br>
+Puoi anche scaricare in formato CSV le informazioni sul Drift.
 
+Puoi anche modificare lo stato della *Drift Detection*:
 ### Stati degli eventi di drift
 - `open`: variazione rilevata e non ancora esaminata.
 - `reviewed`: variazione esaminata.
-- `accepted`: variazione riconosciuta come autorizzata; non aggiorna la baseline.
-- `resolved`: la scansione successiva ha rilevato che il campo è tornato al valore di baseline.
-- `superseded`: la stessa voce ha subito una variazione ulteriore rispetto all'evento precedente.
+- `accepted` indica una variazione riconosciuta come autorizzata, ma non aggiorna la Baseline.
+- `resolved`: la scansione successiva ha rilevato che il campo è tornato al valore di Baseline.
