@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime
 from typing import Any
 
 import pandas as pd
@@ -153,7 +152,7 @@ def show_scan(scan_id: int, widget_key_suffix: str) -> None:
             f"redirect non seguito: {scan['http'].get('redirect_location') or 'nessuno'}"
         )
 
-    with st.expander("Dettagli DNS, email, TLS e note metodologiche"):
+    with st.expander("Dettagli DNS, email e TLS"):
         st.json({
             "dns": scan.get("dns", {}),
             "email": scan.get("email", {}),
@@ -270,19 +269,6 @@ with tabs[1]:
 
         chart_df = pd.DataFrame(scan_rows).sort_values("scanned_at")
         chart_df["scanned_at"] = pd.to_datetime(chart_df["scanned_at"], errors="coerce")
-
-        # Permette di selezionare una scansione storica e aprirne il dettaglio completo
-        labels = {
-            int(row["id"]): f"#{row['id']} · {row['scanned_at']} · {row['drift_count']} variazioni"
-            for row in scan_rows
-        }
-        chosen_id = st.selectbox(
-            "Apri una scansione precedente",
-            options=list(labels.keys()),
-            format_func=lambda value: labels[value],
-        )
-        show_scan(int(chosen_id), "history_selected")
-
 
 #Baseline
 with tabs[2]:
